@@ -107,7 +107,7 @@ class PayoutRecipient {
   String get initials {
     final parts = name.trim().split(RegExp(r'\s+')).where((p) => p.isNotEmpty).toList();
     if (parts.isEmpty) return '?';
-    if (parts.length == 1) return parts.first.characters.take(2).toUpperCase();
+    if (parts.length == 1) return parts.first.characters.take(2).toString().toUpperCase();
     return '${parts.first.characters.first}${parts.last.characters.first}'.toUpperCase();
   }
 
