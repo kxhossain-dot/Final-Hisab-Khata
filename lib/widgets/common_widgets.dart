@@ -38,16 +38,19 @@ class KhataCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final base = Theme.of(context).cardTheme;
-    return Container(
-      padding: padding,
-      decoration: BoxDecoration(
-        color: color ?? base.color,
+    return Material(
+      color: color ?? base.color,
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
+        side: BorderSide(
           color: borderColor ?? Colors.grey.withValues(alpha: 0.2),
         ),
       ),
-      child: child,
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: padding,
+        child: child,
+      ),
     );
   }
 }
